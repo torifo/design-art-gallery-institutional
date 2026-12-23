@@ -18,7 +18,7 @@ MASS is a fictional museum created for this design study. It is not a real museu
 |---|---|
 | **Brand** | MASS |
 | **Persona** | institutional |
-| **Live Site (planned)** | `design.art-gallery-institutional.riumu.net` |
+| **Live Site** | [design.art-gallery-institutional.riumu.net](https://design.art-gallery-institutional.riumu.net/) |
 
 ## Design Concept
 
@@ -64,7 +64,7 @@ This repository is one of four design studies under the **art-gallery persona se
 | digital | HEX | Terminal, Web3 native |
 | **institutional** | MASS | Scholarly, multilingual |
 
-Navigator: [art-gallery](../README.md)
+Navigator: [design showroom](https://design-showroom.riumu.net/)
 
 ---
 
@@ -84,7 +84,7 @@ MASS は本デザイン研究のために作成した架空美術館です。実
 |---|---|
 | **ブランド** | MASS |
 | **ペルソナ** | institutional |
-| **公開URL（予定）** | `design.art-gallery-institutional.riumu.net` |
+| **公開URL** | [design.art-gallery-institutional.riumu.net](https://design.art-gallery-institutional.riumu.net/) |
 
 ## デザインコンセプト
 
@@ -107,4 +107,4 @@ MASS は本デザイン研究のために作成した架空美術館です。実
 ## シリーズ
 
 このリポジトリはアートギャラリー・ペルソナシリーズ4作のうちの1つ。
-ナビゲーターページ: [art-gallery](../README.md)
+ナビゲーターページ: [デザインショールーム](https://design-showroom.riumu.net/)
