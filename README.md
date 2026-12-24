@@ -22,11 +22,11 @@ MASS is a fictional museum created for this design study. It is not a real museu
 
 ## Design Concept
 
-- **Color**: Warm cream `#FAF7F0` × ink `#181818` × Whitney red `#DD1A21` (mission/LIVE) × institutional blue `#1A4A8E` (links)
+- **Color**: Warm cream `#FAF7F0` × ink `#181818` × Whitney red `#DD1A21` (markers only: logo, now, today, most popular, mission labels; `#F0474D` on the dark section) × institutional blue `#1A4A8E` (links only)
 - **Typography**: Inter Tight 600 (Söhne Breit alternate, display) × Inter (body) × EB Garamond (quotes/footnotes)
 - **Aesthetic**: Editorial scholarly × sidebar footnote layout × installation views with people
-- **UX**: 6-category nav (Visit / Exhibitions / Collection / Learn / Membership / About). 4-language switcher (EN / JA / ES / ZH). Sidebar metadata on hero and collection. Mission as a dark-inverted blockquote section.
-- **Accessibility**: Skip-link mandatory. WCAG 2.2 AA. Reduced-motion respected. Color never the sole information channel.
+- **UX**: 6-category nav (Visit / Exhibitions / Collection / Learn / Membership / About). EN / 日本語 switcher, with ES and 中文 shown as plain "coming soon" text. Opening status computed from the hours table. Sidebar metadata on hero and collection. Mission as a dark-inverted blockquote section.
+- **Accessibility**: Skip-link mandatory. WCAG 2.2 AA. Text 4.5:1 or more, links 44px and buttons 46px tall or more. Outside the nav and buttons, underline means pressable. Reduced-motion respected. Color never the sole information channel.
 
 ## Tech Stack
 
@@ -88,11 +88,11 @@ MASS は本デザイン研究のために作成した架空美術館です。実
 
 ## デザインコンセプト
 
-- **カラー**: warm cream × インク黒 × Whitney red（ミッション・LIVE）× institutional blue（リンク）
+- **カラー**: warm cream × インク黒 × Whitney red（目印だけ：ロゴ・開催中・本日・人気の札・ミッションの小見出し。黒い地では `#F0474D`）× institutional blue（リンクだけ）
 - **フォント**: Inter Tight 600（Söhne Breit 代替、見出し）× Inter（本文）× EB Garamond（引用・脚注）
 - **世界観**: 学術エディトリアル × サイドバー脚注 × 人物入りインスタレーション写真
-- **UX**: ナビ6カテゴリ（Visit / Exhibitions / Collection / Learn / Membership / About）。4言語切替（EN / JA / ES / ZH）。ヒーローとコレクションにサイドバーメタ。Mission はダーク反転 blockquote。
-- **アクセシビリティ**: skip-link 必須、WCAG 2.2 AA、prefers-reduced-motion 対応、色のみで情報を伝えない
+- **UX**: ナビ6カテゴリ（Visit / Exhibitions / Collection / Learn / Membership / About）。EN / 日本語の切替。ES・中文は「準備中」の文字だけ。開館状況は開館時間の表から計算。ヒーローとコレクションにサイドバーメタ。Mission はダーク反転 blockquote。
+- **アクセシビリティ**: skip-link 必須、WCAG 2.2 AA、文字は 4.5:1 以上、リンクは高さ 44px 以上・ボタンは 46px 以上、ナビとボタンのほかは下線のある文字だけが押せる、prefers-reduced-motion 対応、色のみで情報を伝えない
 
 ## 技術
 

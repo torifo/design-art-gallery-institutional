@@ -3,7 +3,7 @@
 **Status:** Approved
 **Author:** torifo
 **Created:** 2026-05-22
-**Updated:** 2026-05-22
+**Updated:** 2026-12-24
 
 ---
 
@@ -23,6 +23,7 @@
 
 ### Background
 - MASS は本デザイン研究のために作成した架空美術館であり、実在の機関ではない
+- 電話は実在しない 0 の並びの番号、メールは `.example` にする
 - `design-art-gallery-institutional` リポジトリ予定
 - art-gallery シリーズ第4作（非営利・公共軸）
 
@@ -59,19 +60,19 @@
 
 | ID | Requirement | Priority |
 |----|-------------|----------|
-| FR-01 | トップユーティリティバー：開館状況 LIVE バッジ・チケットCTA・言語切替 | P0 |
+| FR-01 | トップユーティリティバー：開館状況 LIVE バッジ（開館時間の表と日本時間から計算）・言語切替。チケットCTAは頭の帯に置く | P0 |
 | FR-02 | ナビ：6カテゴリ (Visit / Exhibitions / Collection / Learn / Membership / About) | P0 |
 | FR-03 | ヒーロー：現在展覧会のフルブリード画像 + サイドバー脚注メタ（作家、期間、curator） | P0 |
-| FR-04 | Exhibitions セクション：3枚カード（current / upcoming / past）、各カードに脚注式インデックス | P0 |
-| FR-05 | Collection セクション：6作品グリッド + サイドバーに分類タグ（year / medium / movement） | P0 |
+| FR-04 | Exhibitions セクション：3枚カード（current / upcoming / past）、各カードに脚注式インデックス。会期の初日と最終日は、休館日（月曜）に当てない | P0 |
+| FR-05 | Collection セクション：6作品グリッド + サイドバーに点数の内訳（year / medium / movement） | P0 |
 | FR-06 | Visit ストリップ：開館時間・住所・地図リンク・Today/Tomorrow 状態表示 | P0 |
 | FR-07 | Mission Statement セクション：大型引用・館長署名・設立年 | P1 |
 | FR-08 | Learn セクション：3プログラム（K-12 / University / Public Program）リンク | P1 |
 | FR-09 | Membership セクション：3階層プラン（Individual / Family / Patron）比較 | P1 |
-| FR-10 | フッター：完全サイトマップ・accessibility statement・newsletter・SNS | P0 |
-| FR-11 | 多言語切替 UI（EN / JA / ES / ZH ダミー切替、実装は EN/JA のみ） | P0 |
+| FR-10 | フッター：サイトマップ・accessibility statement・newsletter・SNS の名前（架空のためリンクなし） | P0 |
+| FR-11 | 言語切替（EN / 日本語）。ES・中文は「準備中」の文字で示し、押せる形にしない | P0 |
 | FR-12 | スキップリンク（Skip to main content）・focus visible 強化 | P0 |
-| FR-13 | モバイル対応（375px基準、ナビをハンバーガーに） | P0 |
+| FR-13 | モバイル対応（360px基準、ナビは「メニュー」ボタンで開く popover） | P0 |
 | FR-14 | サイドバー脚注がモバイルでは下に折り畳まれる | P0 |
 
 ---
@@ -80,37 +81,40 @@
 
 ### Color Palette
 ```css
---bg:        #FAF7F0;   /* warm cream, 紙的だが institutional 寄り */
---bg-sub:    #F2EEE3;   /* やや深いクリーム */
---bg-deep:   #1A1A1A;   /* ダークセクション (Mission) */
---fg:        #181818;   /* 印刷インク黒 */
---fg-muted:  #5A5A56;   /* 副次テキスト */
---fg-light:  #989088;   /* キャプション・脚注番号 */
---border:    #D4CFC2;   /* サイドバー罫線 */
---accent:    #DD1A21;   /* Whitney red、ミッション・LIVE バッジ */
---accent-2:  #1A4A8E;   /* インスティテューショナル ブルー、リンク */
+--bg:             #FAF7F0;   /* warm cream, 紙的だが institutional 寄り */
+--bg-sub:         #F2EEE3;   /* やや深いクリーム */
+--bg-deep:        #1A1A1A;   /* ダークセクション (Mission) */
+--fg:             #181818;   /* 印刷インク黒 */
+--fg-muted:       #5A5A56;   /* 副次テキスト */
+--fg-light:       #6E675E;   /* 小見出し・番号（明るい地のどれでも 4.5:1 以上） */
+--border:         #D4CFC2;   /* 罫線（線だけ） */
+--border-strong:  #B8B2A4;   /* 濃いほうの罫線（線だけ） */
+--accent:         #DD1A21;   /* Whitney red、目印だけ（ロゴ・開催中・本日・人気の札） */
+--accent-on-deep: #F0474D;   /* 黒い地に置く朱の文字 */
+--accent-2:       #1A4A8E;   /* インスティテューショナル ブルー、リンクだけ */
 ```
 
 ### Typography
 ```css
---font-display: 'Söhne Breit', 'Founders Grotesk', 'Helvetica Neue', sans-serif;
---font-sans:    'Söhne', 'Inter', -apple-system, sans-serif;
---font-serif:   'EB Garamond', 'Garamond', Georgia, serif;  /* 引用・脚注 */
+--font-display: 'Inter Tight', 'Helvetica Neue', 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+--font-sans:    'Inter', -apple-system, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+--font-serif:   'EB Garamond', Garamond, Georgia, 'Hiragino Mincho ProN', 'Noto Serif JP', serif;  /* 引用・脚注 */
 ```
 - Söhne / Söhne Breit は商用（Klim Type Foundry）→ Google Fonts 代替: **Inter Tight** + **Inter**
 - EB Garamond は Google Fonts で取得可
-- Display サイズ: clamp(2.8rem, 6.5vw, 6.5rem)、wght 600、letter-spacing -0.01em
+- Display サイズ: clamp(2.8rem, 6.5vw, 6.5rem)、wght 600、letter-spacing -0.018em
 - Body サイズ: 16px / line-height 1.65（読解向け、商業より長い行送り）
-- Caption / 脚注: 13px / serif italic / line-height 1.5
-- ナビ: 13px / sans uppercase / letter-spacing 0.08em
+- Caption / 脚注: 15〜16px / serif italic / line-height 1.4
+- ナビ: 12.5px / sans uppercase / letter-spacing 0.08em（900px以上）
+- 日本語の文は斜体にしない（作品名と番号だけ斜体）。語のまとまりを `.ph` で包んで折る
 
 ### Spacing
 ```css
---space-xl:   clamp(5rem, 10vw, 9rem);
---space-md:   2rem;
---space-sm:   1rem;
---sidebar-w:  280px;            /* デスクトップサイドバー幅 */
+--section:    5rem;    /* 節の上下。900px以上は 8rem */
+--section-in: 3rem;    /* ヒーローの下・フッターの上。900px以上は 5rem */
+--sidebar-w:  280px;   /* デスクトップサイドバー幅 */
 --gutter:     clamp(1rem, 3vw, 2.5rem);
+--max:        1440px;
 ```
 
 ### Layout Grid
@@ -123,17 +127,37 @@
 --ease: cubic-bezier(0.22, 1, 0.36, 1);
 /* loader: なし（institutional は速度を重視） */
 /* hero: fade-in 0.6s のみ */
-/* reveal: opacity + translateY 16px → 0, 0.7s */
-/* nav: bg fade on scroll, 0.3s */
-/* language switcher: dropdown 0.2s */
+/* リンク・ボタン: 色と下線 0.2s、押すと scale .97 */
+/* スマホのメニュー: 上から 0.28s */
+/* 言語の札: 選んだほうへめくれて移る 0.46s（この館らしい動きはここだけ） */
 /* near-zero motion philosophy */
 ```
 
 ### Imagery
 - 展覧会写真: installation view、来館者の写り込みOK（公共性の演出）
-- 作品画像: museum-grade、サイドキャプション必須
+- 作品画像: museum-grade、サイドキャプション必須。作り手が特定できない写真（素材の近接・場所・光）だけを使い、実在の作家の作品を架空の名前で載せない
+- 同じ写真は、art-gallery シリーズの 4 サイトを通して 1 回だけ使う
 - 教育プログラム写真: 子供・学生・教員、人物中心
 - 館長ポートレート: モノクロまたは控えめなカラー
+- 写真は中身を目で見て、題名・素材・説明文（alt）と合うものだけを使う。alt は英語と日本語の両方を書く
+
+---
+
+## ボタンと配置の決まり（2026-12）
+
+| 項目 | 決まり |
+|------|--------|
+| ボタンの大きさ | 標準＝文字16px・高さ48px（入会）、小＝文字14px・高さ46px（チケット・メニュー・言語・登録）。どちらも太さ600・角丸0 |
+| 主ボタン | 墨の塗り。最初の画面では「チケット購入」の1つだけ。ほかは線だけ |
+| 押せる文字 | 高さは44px以上。ナビとボタンのほかは下線を付け、下線のない文字は押せない |
+| 上の帯 | 左に開館状況、右に言語。高さ48pxで、固定しない |
+| 頭の帯 | 高さ68pxで固定。360pxでは館名・チケット・メニューを1行に収める。`scroll-padding-top` は帯の高さ＋8px |
+| スマホのメニュー | `popover`。館内の案内板のように番号と名前を並べ、1行52px。頭の帯の下端から開く |
+| 節の間隔 | 上下80px、900px以上は128px |
+| 左端 | 見出し・カード・会員の表を `--gutter` の線にそろえる |
+| 文字の色 | 本文 `--fg`、補足 `--fg-muted`、小見出しと番号 `--fg-light`、黒い地の朱 `--accent-on-deep`。`--border` と `--border-strong` は線だけ |
+| その館らしい動き | 言語の札が、選んだほうへめくれて移る（0.46秒）。手本はUI Moments「Leaf Tabs」 |
+| 開館状況 | 「開館時間」の表だけを直せば、上の帯・本日の印・案内文がそろって変わる |
 
 ---
 
@@ -142,20 +166,20 @@
 ```
 index.html
 ├── .skip-link           # Skip to main content
-├── .util-bar            # 開館状況 LIVE | チケット | 言語切替
-├── nav                  # 6カテゴリ、scroll で sticky
+├── .util-bar            # 開館状況 LIVE | 言語切替
+├── .site-header         # 館名 | 6カテゴリ（狭い画面は popover）| チケット、sticky
 ├── .hero
-│   ├── .hero-img        # フルブリード installation view
-│   ├── .hero-meta       # サイドバー脚注メタ (作家|期間|キュレーター)
-│   └── .hero-title      # 大型タイトル + サブタイトル
+│   ├── .hero-fig        # installation view + 撮影者
+│   ├── .hero-title      # 大型タイトル + サブタイトル
+│   └── .hero-meta       # サイドバー脚注メタ (作家|期間|キュレーター)
 ├── .section#exhibitions # 3カード (Now / Next / Past)
 │   ├── .ex-card
 │   │   ├── .ex-num      # "01" 脚注番号
 │   │   ├── .ex-img
 │   │   └── .ex-meta     # title, dates, curator
 ├── .section#collection  # 6作品 + サイドバー分類
-│   ├── .sidebar         # year / medium / movement タグ
-│   └── .work-grid       # 2x3 grid
+│   ├── .work-grid       # 2x3 grid
+│   └── .col-index       # year / medium / movement の点数
 ├── .section#visit       # 開館時間・住所・地図リンク
 ├── .section#mission     # ダーク反転、大型引用、館長署名
 ├── .section#learn       # 3プログラムカード
@@ -176,12 +200,14 @@ index.html
 | アクセント | Whitney red #DD1A21 | 美術館アイデンティティとして強い、商業ピンクと差別化 |
 | リンク色 | institutional blue #1A4A8E | 古典的Webリンク、学術論文的 |
 | レイアウト | 280px サイドバー + 1fr メイン | 脚注式メタ、研究者向け情報密度 |
-| ナビ | 6カテゴリ常時表示 | 情報量が多くてもメガメニュー回避、平等な可視性 |
-| 多言語 | UI 切替前提 | 公共性 = アクセス権、英語独占の拒否 |
+| ナビ | 6カテゴリ。900px以上は常時表示、狭い画面は番号つきの案内板（popover） | 情報量が多くてもメガメニュー回避、平等な可視性 |
+| 多言語 | EN / 日本語の切替。ES・中文は「準備中」の文字 | 公共性 = アクセス権、英語独占の拒否。押せないものを押せる形で見せない |
+| 開館状況 | 開館時間の表と日本時間から計算 | 上の帯・本日の印・案内文が食い違わない |
 | ミッション | ダーク反転セクション | 物語の中心、商業セクションから格差をつける |
-| アニメーション | near-zero | パフォーマンス + a11y + 学術的trustworthiness |
-| チケット | 外部リンクのみ | EC は本サイトの責務でない、信頼ある外部に委譲 |
-| Footer | フルサイトマップ | a11y + SEO + institutional 慣習 |
+| アニメーション | near-zero。見せる動きは言語の札だけ | パフォーマンス + a11y + 学術的trustworthiness |
+| チケット | 外部リンクのみ。頭の帯の主ボタン | EC は本サイトの責務でない、信頼ある外部に委譲 |
+| Footer | フルサイトマップ。どの項目も頁の中の節か外部へつなぐ | a11y + SEO + institutional 慣習 |
+| 押せる文字 | ナビとボタンのほかは、下線のある文字だけ | 見ただけで押せるかどうかが分かる |
 | Skip link | 必須 | 機関サイトの最低限要件 |
 
 ---
@@ -191,9 +217,9 @@ index.html
 ### Hero (Desktop)
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ ● OPEN until 18:00     Buy Tickets ↗     EN / JA / ES / ZH  │  ← util bar
+│ ● OPEN until 18:00     [EN] 日本語   ES, 中文 coming soon    │  ← util bar
 ├──────────────────────────────────────────────────────────────┤
-│ MASS    Visit  Exhibitions  Collection  Learn  Membership... │  ← nav (6)
+│ MASS   Visit  Exhibitions  Collection ...   [Buy Tickets ↗] │  ← nav (6)
 ├──────────────────────────────────────────────────────────────┤
 │  01.    ┌─────────────────────────────────────────────────┐  │
 │  ──     │                                                 │  │
@@ -202,7 +228,7 @@ index.html
 │  Anna   └─────────────────────────────────────────────────┘  │
 │  Marlowe                                                     │  ← sidebar meta
 │  ──     "After the Verb"                                    │
-│  Apr 8 — Aug 24, 2026                                       │  ← title section
+│  Apr 8 — Aug 23, 2026                                       │  ← title section
 │  ──     Curated by R. Kobayashi                             │
 │  Floor 3                                                     │
 └──────────────────────────────────────────────────────────────┘
@@ -231,15 +257,16 @@ index.html
 
 | 項目 | 実装 |
 |------|------|
-| コントラスト比 | fg #181818 on bg #FAF7F0 = 15.8:1 (AAA) |
+| コントラスト比 | fg #181818 on bg #FAF7F0 = 16.6:1 (AAA)。いちばん薄い文字 #6E675E でも 4.8:1 |
+| 押す場所 | リンクは高さ 44px 以上、ボタンは 46px 以上 |
 | Skip link | ページ最上部、Tab 押下で可視化 |
 | キーボード操作 | 全要素 tab 可、focus-visible で #DD1A21 太枠 |
 | スクリーンリーダー | 全画像 alt、SVG aria-label、ARIA landmark 適切 |
-| 多言語 | `<html lang>` 切替、`hreflang` 属性 |
+| 多言語 | `<html lang>` と、画像の説明・読み上げ名を言語ごとに切替 |
 | フォントサイズ | px ではなく rem 基本、ユーザー設定尊重 |
 | 動き | near-zero、prefers-reduced-motion で全アニメ無効化 |
 | 色のみで情報伝達しない | LIVE バッジ ● は色 + テキスト両方 |
-| 多重ナビゲーション | Top nav + footer sitemap + breadcrumb |
+| 多重ナビゲーション | Top nav + footer sitemap |
 | WCAG | WCAG 2.2 AA 準拠目標 |
 
 ---
@@ -249,9 +276,9 @@ index.html
 - 単一 `index.html`、CSS Custom Properties、Vanilla JS
 - フォント: Google Fonts CDN（Inter + Inter Tight + EB Garamond）
 - 画像: 静的配置 + Unsplash CDN（museum installation 風）
-- 多言語: data-lang 属性切替 (EN/JA のみ実装、ES/ZH はダミー表示)
+- 多言語: data-lang 属性切替 (EN / 日本語。ES・中文は準備中の文字)
 - デプロイ: GitHub Pages, `design-art-gallery-institutional` リポジトリ
-- カスタムドメイン: `design.art-gallery-institutional.riumu.net` 予定
+- カスタムドメイン: `design.art-gallery-institutional.riumu.net`
 
 ---
 
